@@ -1,0 +1,11 @@
+{% extends 'quotes_app/base.html' %}
+{% block content %}
+<h1>Quotes</h1>
+<ul>
+{% for quote in quotes %}
+    <li>"{{ quote.text }}" — <a href="{% url 'author_detail' quote.author.id %}">{{ quote.author.name }}</a></li>
+{% empty %}
+    <li>No quotes yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}
